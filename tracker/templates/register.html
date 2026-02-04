@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+
+{% load static %}
+    {% block css %}
+    <link rel="stylesheet" href="{% static 'color/register.css' %}">
+    {% endblock %}
+{% block main %}
+
+    <h1>Register Your<span style="color: crimson;">S</span>elf</h1>
+
+    <form method="POST">
+    {% csrf_token %}
+    <label for="">First name :</label>
+    <input type="text" name="first_name"><br> <br>
+
+    <label for="">Last name :</label>
+    <input type="text" name="last_name"><br> <br>
+
+    <label for="">Email :</label>
+    <input type="email" name="email"><br> <br>
+
+    <label for="">Username :</label>
+    <input type="text" name="username"><br> <br>
+
+    <label for="">Password :</label>
+    <input type="password" name="password"><br> <br>
+    
+
+    <button id="btn" type="submit">Register</button>
+    </form>
+
+
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+
+
+
+    <a href="{% url 'login_' %}">Already have an account? Login</a>
+
+{% endblock %}

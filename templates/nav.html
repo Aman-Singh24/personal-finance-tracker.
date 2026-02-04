@@ -1,0 +1,23 @@
+<nav class="navbar">
+    Finance Tracker
+
+    <div class="nav-links">
+
+        {% if user.is_authenticated %}
+            <span class="welcome-text">
+                Welcome, <strong>{{ user.username }}</strong>
+            </span>
+
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'income_list' %}">Income</a>
+            <a href="{% url 'expense_list' %}">Expenses</a>
+            <a href="{% url 'budget_dashboard' %}" class="logout">Graphs</a>
+            <a href="{% url 'recent_expenses' %}" class="logout">Transaction History</a>
+            <a href="{% url 'logout_' %}" class="logout">Logout</a>
+
+        {% else %}
+            <a href="{% url 'login_' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+</nav>

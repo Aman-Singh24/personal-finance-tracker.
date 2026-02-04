@@ -1,0 +1,46 @@
+
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'color/add_expense.css' %}">
+{% endblock %}
+{% block main %}
+<h1>Add Your Expense..</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form id="expenseForm" method = "POST">
+  {% csrf_token %}
+  <input
+    type="number"
+    step="0.01"
+    name="amount"
+    placeholder="Amount"
+    required
+  /><br /><br />
+
+  <select name="category" required>
+    <option value="">Select Category</option>
+    <option>Groceries</option>
+    <option>Utilities</option>
+    <option>Entertainment</option>
+    <option>Transport</option>
+    <option>Other</option></select
+  ><br /><br />
+
+  <input type="date" name="date" required /><br /><br />
+
+  <textarea name="description" placeholder="Description (optional)"></textarea
+  ><br /><br />
+
+  <button type="submit">Add Expense</button>
+</form>
+
+
+<script src="{% static 'tracker/js/expense.js' %}"></script>
+
+{% endblock %}

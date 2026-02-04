@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'color/login.css' %}">
+{% endblock %}
+
+{% block main %}
+    <h1>Login your<span style="color: crimson;">S</span>elf</h1>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+
+        <label for="">Username :</label>
+        <input type="text" name="username"><br> <br>
+
+        <label for="">Password :</label>
+        <input type="password" name="password"><br> <br>
+
+
+        <button type="submit">Login</button>
+    </form>
+
+
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+
+
+    <a href="{% url 'register' %}" class="create-account">Create new account</a>
+
+
+{% endblock %}

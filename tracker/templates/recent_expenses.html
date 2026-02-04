@@ -1,0 +1,65 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'color/recent_expenses.css' %}">
+{% endblock %}
+{% block main %}
+
+<h2>Recent Expenses</h2>
+
+<form method="GET">
+    <input type="text"
+           name="search"
+           placeholder="Search by category"
+           value="{{ search }}"
+           id="searchInput">
+
+    <label>
+        <input type="checkbox"
+               name="today"
+               {% if today_only %}checked{% endif %}>
+        Show only today’s expenses
+    </label>
+
+    <button type="submit">Apply</button>
+</form>
+
+<br>
+
+<table border="1" cellpadding="10" id="expenseTable">
+    <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Amount</th>
+    </tr>
+
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.date }}</td>
+        <td>{{ expense.category }}</td>
+        <td>₹{{ expense.amount }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No expenses found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const rows = document.querySelectorAll("#expenseTable tr");
+
+    searchInput.addEventListener("keyup", function () {
+        const value = this.value.toLowerCase();
+
+        rows.forEach((row, index) => {
+            if (index === 0) return;
+            row.style.display = row.innerText.toLowerCase().includes(value)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+
+{% endblock %}

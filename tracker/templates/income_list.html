@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'color/income_list.css' %}">
+{% endblock %}
+{% block main %}
+    <h2>Your Income Records</h2>
+<table border="1">
+    <tr>
+        <th>Amount</th>
+        <th>Source</th>
+       
+    </tr>
+    {% for income in incomes %}
+    <tr>
+        <td>{{ income.amount }}</td>
+        <td>{{ income.source }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No income records found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'add_income' %}">Add more money</a>
+{% endblock %}

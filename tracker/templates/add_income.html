@@ -1,0 +1,39 @@
+{% extends 'main.html' %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'color/add_income.css' %}">
+{% endblock %}
+
+{% block main %}
+    <h2>Add Income</h2>
+
+{% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="source" placeholder="Income Source" required>
+
+    <input type="number" name="amount" placeholder="Amount" required>
+
+    <select name="frequency" required>
+        <option value="">Select Frequency</option>
+        <option value="Monthly">Monthly</option>
+        <option value="Weekly">Weekly</option>
+        <option value="One-Time">One-Time</option>
+    </select>
+
+    <label>
+        <input type="checkbox" name="is_recurring">
+        Recurring Income
+    </label>
+
+    <input type="date" name="date" required>
+
+    <button type="submit">Add Income</button>
+</form>
+
+{% endblock %}
